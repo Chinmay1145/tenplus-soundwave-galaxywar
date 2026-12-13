@@ -280,10 +280,11 @@ export function buildInvoicePdf(data: InvoiceData) {
 
   // Bordered totals card behind the summary rows
   const totalCardH = 4 * 16 + 22 + 26;
+  const totalsCardY = y - 12;
   doc.setFillColor(...tint);
-  doc.roundedRect(labelX - 20, y - 12, valueX - labelX + 40, totalCardH, 8, 8, "F");
+  doc.roundedRect(labelX - 20, totalsCardY, valueX - labelX + 40, totalCardH, 8, 8, "F");
   doc.setDrawColor(...hair);
-  doc.roundedRect(labelX - 20, y - 12, valueX - labelX + 40, totalCardH, 8, 8, "S");
+  doc.roundedRect(labelX - 20, totalsCardY, valueX - labelX + 40, totalCardH, 8, 8, "S");
 
   const row = (label: string, value: string, opts: { bold?: boolean; rule?: boolean } = {}) => {
     if (opts.rule) {
@@ -301,16 +302,17 @@ export function buildInvoicePdf(data: InvoiceData) {
   };
 
   // QR panel — links straight to this order's live tracking timeline
+  const qrPanelY = y - 12;
   const qrPanel = drawQrPanel(
     doc,
     M,
-    y - 12,
+    qrPanelY,
     trackingUrl(data.id),
     "SCAN TO TRACK",
     `Order #${shortId} - live delivery timeline, invoice copy and support.`,
   );
 
-  const qrBottom = y - 12 + qrPanel.h;
+  const qrBottom = qrPanelY + qrPanel.h;
 
   row("Subtotal", inr(subtotal));
   row("CGST (9%)", inr(cgst));
@@ -319,7 +321,7 @@ export function buildInvoicePdf(data: InvoiceData) {
   row("Total (INR)", inr(data.total), { bold: true, rule: true });
 
   // Keep the amount-in-words band clear of the QR panel
-  const totalsBottom = y - 12 + totalCardH;
+  const totalsBottom = totalsCardY + totalCardH;
   y = Math.max(y, qrBottom + 12, totalsBottom + 10);
 
   // Amount in words
