@@ -20,6 +20,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -36,7 +37,7 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           payment_method: string | null
           shipping: number
           shipping_address: Json | null
@@ -46,10 +47,11 @@ export type Database = {
           total: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          items: Json
+          items: NonNullable<Json>
           payment_method?: string | null
           shipping?: number
           shipping_address?: Json | null
@@ -62,7 +64,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           payment_method?: string | null
           shipping?: number
           shipping_address?: Json | null
@@ -86,6 +88,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           comment: string
@@ -118,6 +121,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -139,7 +143,7 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           order_id: string
           photos: string[]
           reason: string
@@ -147,11 +151,12 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           order_id: string
           photos?: string[]
           reason: string
@@ -163,7 +168,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           order_id?: string
           photos?: string[]
           reason?: string
@@ -191,7 +196,7 @@ export type Database = {
         Returns: {
           created_at: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           payment_method: string | null
           shipping: number
           shipping_address: Json | null
@@ -213,7 +218,7 @@ export type Database = {
         Returns: {
           created_at: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           payment_method: string | null
           shipping: number
           shipping_address: Json | null
